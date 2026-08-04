@@ -11,7 +11,7 @@
 1. 安装依赖并构建排程引擎：`pnpm install && pnpm build`。
 2. 将 `project.config.json.example` 复制为 `project.config.json`。
 3. 双击桌面的“微信开发者工具”，选择“导入项目”。
-4. 项目目录选择 `E:\药物提醒`。
+4. 项目目录选择本项目保存路径。
 5. 尚无小程序 AppID 时可先使用测试号/游客模式；此时应用明确显示“演示模式”，用药数据只存在内存，关闭后清空。
 
 微信开发者工具会按 `miniprogramRoot` 编译 TypeScript。`pnpm build` 会把纯排程引擎打包到 `miniprogram/vendor/schedule-engine.js`。
