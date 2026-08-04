@@ -1,0 +1,20 @@
+<view class="page">
+  <view class="row-between month-nav">
+    <button class="month-button" bindtap="previousMonth" aria-label="上个月">‹</button>
+    <view class="title month-title">{{monthLabel}}</view>
+    <button class="month-button" bindtap="nextMonth" aria-label="下个月">›</button>
+  </view>
+  <view class="legend">✓ 已服用　○ 待完成　! 逾期　— 跳过</view>
+  <view class="calendar-grid weekdays">
+    <view wx:for="{{weekdays}}" wx:key="*this" class="weekday">{{item}}</view>
+  </view>
+  <view class="calendar-grid">
+    <view wx:for="{{cells}}" wx:key="date" class="day {{item.inMonth ? '' : 'outside'}} {{item.overdue ? 'has-overdue' : ''}}" data-date="{{item.date}}" bindtap="openDay">
+      <view class="day-number">{{item.day}}</view>
+      <view wx:if="{{item.pending}}" class="summary">○ {{item.pending}}</view>
+      <view wx:if="{{item.taken}}" class="summary">✓ {{item.taken}}</view>
+      <view wx:if="{{item.skipped}}" class="summary">— {{item.skipped}}</view>
+      <view wx:if="{{item.overdue}}" class="summary overdue">! 逾期</view>
+    </view>
+  </view>
+</view>

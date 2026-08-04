@@ -1,0 +1,68 @@
+<view class="page">
+  <view class="title">{{mode === 'edit' ? '修改未来计划' : '手工创建计划'}}</view>
+  <view class="notice">请按医生医嘱逐项填写。系统不会推荐剂量，也不会自动猜测服药时间。</view>
+  <view wx:if="{{mode === 'edit'}}" class="history-warning">历史任务不会被覆盖；未来旧任务会标记为取消，并生成新版本。</view>
+
+  <view class="field">
+    <text class="field-label">计划名称</text>
+    <input class="input" value="{{title}}" data-field="title" bindinput="bindText" />
+  </view>
+  <view class="field">
+    <text class="field-label">药名（必填）</text>
+    <input class="input" value="{{displayName}}" data-field="displayName" bindinput="bindText" disabled="{{mode === 'edit'}}" placeholder="完全按照医嘱填写" />
+  </view>
+  <view class="two-columns">
+    <view class="field">
+      <text class="field-label">单次剂量</text>
+      <input class="input" type="digit" value="{{doseAmount}}" data-field="doseAmount" bindinput="bindText" disabled="{{mode === 'edit'}}" />
+    </view>
+    <view class="field">
+      <text class="field-label">单位</text>
+      <input class="input" value="{{doseUnit}}" data-field="doseUnit" bindinput="bindText" disabled="{{mode === 'edit'}}" />
+    </view>
+  </view>
+  <view class="field">
+    <text class="field-label">给药方式</text>
+    <picker mode="selector" range="{{routeLabels}}" value="{{routeIndex}}" bindchange="onRouteChange" disabled="{{mode === 'edit'}}">
+      <view class="input picker-value">{{routeLabels[routeIndex]}}</view>
+    </picker>
+  </view>
+  <view class="field">
+    <text class="field-label">每日次数</text>
+    <input class="input" type="number" value="{{timesPerDay}}" data-field="timesPerDay" bindinput="bindText" disabled="{{mode === 'edit'}}" />
+  </view>
+  <view class="field">
+    <text class="field-label">具体时间（24 小时制，用逗号分隔）</text>
+    <input class="input" value="{{reminderTimesText}}" data-field="reminderTimesText" bindinput="bindText" placeholder="例如 08:00, 20:00" />
+    <view class="hint">时间数量必须与每日次数一致，并由你确认。</view>
+  </view>
+  <view class="two-columns">
+    <view class="field">
+      <text class="field-label">开始日期</text>
+      <picker mode="date" value="{{startDate}}" bindchange="onStartDateChange"><view class="input picker-value">{{startDate}}</view></picker>
+    </view>
+    <view class="field" wx:if="{{mode !== 'edit'}}">
+      <text class="field-label">结束日期（可选）</text>
+      <picker mode="date" value="{{endDate || startDate}}" bindchange="onEndDateChange"><view class="input picker-value">{{endDate || '未设置'}}</view></picker>
+    </view>
+  </view>
+
+  <view wx:if="{{mode !== 'edit'}}" class="card">
+    <view class="row-between"><text class="field-label">吃 N 天、停 M 天循环</text><switch checked="{{useCycle}}" bindchange="onCycleChange" color="#173d35" /></view>
+    <view wx:if="{{useCycle}}" class="two-columns">
+      <view class="field"><text class="field-label">服用天数 N</text><input class="input" type="number" value="{{onDays}}" data-field="onDays" bindinput="bindText" /></view>
+      <view class="field"><text class="field-label">停用天数 M</text><input class="input" type="number" value="{{offDays}}" data-field="offDays" bindinput="bindText" /></view>
+    </view>
+  </view>
+
+  <view wx:if="{{mode === 'edit'}}" class="field">
+    <text class="field-label">修改原因（必填，保留审计语义）</text>
+    <textarea class="input textarea" value="{{changeReason}}" data-field="changeReason" bindinput="bindText" placeholder="例如：医生调整了开始日期" />
+  </view>
+
+  <label wx:if="{{mode !== 'edit'}}" class="review-box">
+    <checkbox value="reviewed" checked="{{reviewed}}" bindchange="onReviewChange" color="#173d35" />
+    <text>我已逐项核对药名、剂量、单位、次数、时间、日期、周期和给药方式；以上内容与医生医嘱一致。</text>
+  </label>
+  <button class="button-primary" bindtap="save">{{mode === 'edit' ? '保存并重算未来任务' : '确认并创建计划'}}</button>
+</view>

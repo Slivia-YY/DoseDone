@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "每日任务",
+  "usingComponents": {
+    "dose-card": "/components/dose-card/index"
+  }
+}

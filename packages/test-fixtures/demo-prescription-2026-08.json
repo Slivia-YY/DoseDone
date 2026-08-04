@@ -1,0 +1,62 @@
+{
+  "title": "2026年8月用药计划",
+  "timezone": "Asia/Shanghai",
+  "rangeStart": "2026-08-05",
+  "rangeEnd": "2026-09-15",
+  "medications": [
+    { "id": "med-estradiol", "displayName": "雌二醇凝胶", "route": "topical" },
+    { "id": "med-dydrogesterone", "displayName": "地屈孕酮片", "route": "oral" },
+    { "id": "med-calcium", "displayName": "碳酸钙片", "route": "oral" },
+    { "id": "med-vitamin-d2", "displayName": "维生素D2软胶囊", "route": "oral" }
+  ],
+  "rules": [
+    {
+      "id": "rule-estradiol",
+      "medicationId": "med-estradiol",
+      "phaseOrder": 1,
+      "startDate": "2026-08-05",
+      "doseAmount": 1,
+      "doseUnit": "次",
+      "timesPerDay": 1,
+      "reminderTimes": ["09:00"],
+      "confirmedForDevelopment": true
+    },
+    {
+      "id": "rule-dydrogesterone",
+      "medicationId": "med-dydrogesterone",
+      "phaseOrder": 2,
+      "startDate": "2026-08-19",
+      "doseAmount": 1,
+      "doseUnit": "片",
+      "timesPerDay": 1,
+      "reminderTimes": ["21:00"],
+      "cycle": { "onDays": 14, "offDays": 14 },
+      "confirmedForDevelopment": true
+    },
+    {
+      "id": "rule-calcium",
+      "medicationId": "med-calcium",
+      "phaseOrder": 3,
+      "startDate": "2026-08-05",
+      "endDate": "2026-08-11",
+      "doseAmount": 300,
+      "doseUnit": "mg",
+      "timesPerDay": 2,
+      "reminderTimes": [],
+      "requiresTimeConfirmation": true
+    },
+    {
+      "id": "rule-vitamin-d2",
+      "medicationId": "med-vitamin-d2",
+      "phaseOrder": 4,
+      "startDate": "2026-08-05",
+      "endDate": "2026-08-11",
+      "doseAmount": 2,
+      "doseUnit": "粒",
+      "timesPerDay": 1,
+      "reminderTimes": [],
+      "requiresTimeConfirmation": true
+    }
+  ],
+  "notice": "09:00 和 21:00 仅为已确认的开发演示值；正式手工计划必须由用户确认全部时间。"
+}

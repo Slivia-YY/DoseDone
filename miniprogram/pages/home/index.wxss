@@ -1,0 +1,26 @@
+.eyebrow {
+  color: #2d6f5f;
+  font-size: 26rpx;
+  font-weight: 800;
+  letter-spacing: 2rpx;
+}
+
+.empty {
+  margin-top: 48rpx;
+}
+
+.empty-title,
+.section-heading,
+.attention-title {
+  margin-bottom: 12rpx;
+  font-size: 36rpx;
+  font-weight: 800;
+}
+
+.attention {
+  margin-top: 28rpx;
+}
+
+.section-heading {
+  margin-top: 40rpx;
+}

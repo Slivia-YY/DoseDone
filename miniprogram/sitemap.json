@@ -1,0 +1,4 @@
+{
+  "desc": "DoseDone sitemap",
+  "rules": [{ "action": "disallow", "page": "*" }]
+}

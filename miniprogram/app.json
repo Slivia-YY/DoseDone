@@ -1,0 +1,21 @@
+{
+  "pages": [
+    "pages/onboarding/index",
+    "pages/privacy-consent/index",
+    "pages/home/index",
+    "pages/plan-edit/index",
+    "pages/calendar/index",
+    "pages/today/index",
+    "pages/history/index"
+  ],
+  "window": {
+    "navigationBarTitleText": "药打卡",
+    "navigationBarBackgroundColor": "#173d35",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#f4f6f3",
+    "backgroundTextStyle": "dark"
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

@@ -1,0 +1,21 @@
+<view class="page">
+  <view class="title">敏感个人信息单独同意</view>
+  <view class="subtitle">药名、剂量和服药记录属于医疗健康信息。请在创建计划前单独确认。</view>
+
+  <view class="card">
+    <view class="section-title">处理目的</view>
+    <view>仅用于生成你确认过的用药日历、展示每日任务和保存确认历史。</view>
+    <view class="section-title">最少收集</view>
+    <view>阶段 0-1 不上传处方图片、不调用 AI，也不接入微信订阅消息。演示模式的数据仅保留在本次小程序运行内。</view>
+    <view class="section-title">保存与控制</view>
+    <view>正式云环境中的数据按用户身份隔离。后续上线前必须提供撤回同意、导出和删除全部数据能力。</view>
+  </view>
+
+  <view class="notice">本工具用于整理和提醒用户已确认的医嘱，不提供诊断或用药建议。如与医生医嘱不一致，请以医生医嘱为准。</view>
+
+  <label class="agreement">
+    <checkbox value="agreed" checked="{{agreed}}" bindchange="onAgreementChange" color="#173d35" />
+    <text>我已阅读，并单独同意为上述目的处理我的医疗健康信息。</text>
+  </label>
+  <button class="button-primary" disabled="{{!agreed}}" bindtap="continue">同意并继续</button>
+</view>

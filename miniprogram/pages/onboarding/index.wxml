@@ -1,0 +1,14 @@
+<view class="page hero">
+  <view class="brand">DoseDone</view>
+  <view class="title">每次用药，都由你亲自确认</view>
+  <view class="subtitle">把已确认的医嘱整理成日历和每日任务。打开小程序不会自动算作已服药。</view>
+
+  <view class="card">
+    <view class="point"><text class="icon">1</text><text>手工填写药名、剂量、时间和周期</text></view>
+    <view class="point"><text class="icon">2</text><text>查看月历与每次独立任务</text></view>
+    <view class="point"><text class="icon">3</text><text>主动选择已服用，或如实记录跳过原因</text></view>
+  </view>
+
+  <view class="notice">本工具不提供诊断、剂量建议、补服建议或自动调整医嘱。</view>
+  <button class="button-primary" bindtap="continue">{{hasConsent ? '进入我的计划' : '了解隐私并继续'}}</button>
+</view>

@@ -1,0 +1,38 @@
+<view class="page">
+  <view class="row-between">
+    <view>
+      <view class="eyebrow">今天要做什么</view>
+      <view class="title">{{planTitle || '还没有用药计划'}}</view>
+    </view>
+    <text wx:if="{{demoMode}}" class="tag">演示模式</text>
+  </view>
+
+  <view wx:if="{{demoMode}}" class="notice">当前未连接 CloudBase。医疗数据不会写入本地持久存储；关闭小程序后，本次演示计划会清空。</view>
+
+  <block wx:if="{{!hasPlan}}">
+    <view class="card empty">
+      <view class="empty-title">先手工创建一份计划</view>
+      <view class="muted">每个药名、剂量、单位、时间、日期、周期和给药方式都由你填写并确认。</view>
+      <button class="button-primary" bindtap="createPlan">手工创建计划</button>
+      <button class="button-secondary" bindtap="loadDemo">载入内置演示计划</button>
+    </view>
+  </block>
+
+  <block wx:else>
+    <view wx:if="{{attention.length}}" class="notice attention">
+      <view class="attention-title">还有字段需要人工确认</view>
+      <view wx:for="{{attention}}" wx:key="*this">• {{item}}</view>
+    </view>
+    <view class="section-heading">未完成任务优先</view>
+    <view wx:if="{{!tasks.length}}" class="card muted">今天没有已排入日历的任务。打开月历可以查看其他日期。</view>
+    <dose-card wx:for="{{tasks}}" wx:key="id" item="{{item}}" bind:taken="onTaken" bind:skip="onSkip" />
+
+    <view class="link-grid">
+      <view class="link-card" bindtap="openToday">今日任务</view>
+      <view class="link-card" bindtap="openCalendar">月历</view>
+      <view class="link-card" bindtap="openHistory">历史记录</view>
+      <view class="link-card" bindtap="editPlan">修改计划</view>
+    </view>
+    <button class="button-secondary" bindtap="createPlan">新建另一份计划</button>
+  </block>
+</view>

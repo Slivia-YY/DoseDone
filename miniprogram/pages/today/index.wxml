@@ -1,0 +1,6 @@
+<view class="page">
+  <view class="title">{{date}} 的任务</view>
+  <view class="notice">只有点击“我已服用”并完成二次确认，才会记为已服用。打开此页不会改变任务状态。</view>
+  <view wx:if="{{!tasks.length}}" class="card muted">这一天没有已确认并排入日历的任务。</view>
+  <dose-card wx:for="{{tasks}}" wx:key="id" item="{{item}}" bind:taken="onTaken" bind:skip="onSkip" />
+</view>

@@ -1,0 +1,13 @@
+<view class="dose-card status-{{item.effectiveStatus}}">
+  <view class="row-between">
+    <text class="time">{{item.scheduledLocalTime}}</text>
+    <text class="status">{{item.effectiveStatus === 'taken' ? '✓ 已服用' : item.effectiveStatus === 'skipped' ? '— 已跳过' : item.effectiveStatus === 'paused_by_doctor' ? '— 遵医嘱暂停' : item.effectiveStatus === 'overdue' ? '! 已逾期' : item.effectiveStatus === 'due' ? '○ 待确认' : '○ 未到时间'}}</text>
+  </view>
+  <view class="name">{{item.medicationName}}</view>
+  <view class="meta">{{item.doseText}} · {{item.routeLabel}}</view>
+  <view wx:if="{{item.skippedReason}}" class="reason">原因：{{item.skippedReason}}</view>
+  <view wx:if="{{showActions && (item.effectiveStatus === 'pending' || item.effectiveStatus === 'due' || item.effectiveStatus === 'overdue')}}" class="actions">
+    <button class="taken" bindtap="onTaken">我已服用</button>
+    <button class="skip" bindtap="onSkip">本次跳过</button>
+  </view>
+</view>

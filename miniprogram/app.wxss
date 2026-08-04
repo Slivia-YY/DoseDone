@@ -1,0 +1,130 @@
+page {
+  background: #f4f6f3;
+  color: #17211e;
+  font-size: 32rpx;
+  line-height: 1.55;
+}
+
+.page {
+  box-sizing: border-box;
+  min-height: 100vh;
+  padding: 32rpx;
+}
+
+.title {
+  margin: 8rpx 0 12rpx;
+  font-size: 52rpx;
+  font-weight: 750;
+  line-height: 1.2;
+}
+
+.subtitle,
+.muted {
+  color: #56645f;
+}
+
+.card {
+  margin: 24rpx 0;
+  padding: 32rpx;
+  border: 2rpx solid #c9d1cd;
+  border-radius: 24rpx;
+  background: #ffffff;
+  box-shadow: 0 8rpx 28rpx rgba(23, 61, 53, 0.06);
+}
+
+.notice {
+  padding: 24rpx;
+  border-left: 8rpx solid #d58616;
+  border-radius: 12rpx;
+  background: #fff8e8;
+}
+
+.error {
+  color: #9f1d22;
+  font-weight: 650;
+}
+
+.button-primary,
+.button-secondary,
+.button-danger {
+  min-height: 96rpx;
+  margin: 20rpx 0;
+  border-radius: 20rpx;
+  font-size: 34rpx;
+  font-weight: 700;
+  line-height: 96rpx;
+}
+
+.button-primary {
+  color: #ffffff;
+  background: #173d35;
+}
+
+.button-secondary {
+  border: 2rpx solid #173d35;
+  color: #173d35;
+  background: #ffffff;
+}
+
+.button-danger {
+  border: 2rpx solid #9f1d22;
+  color: #9f1d22;
+  background: #ffffff;
+}
+
+.field {
+  margin: 28rpx 0;
+}
+
+.field-label {
+  display: block;
+  margin-bottom: 10rpx;
+  font-weight: 700;
+}
+
+.input {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 88rpx;
+  padding: 20rpx;
+  border: 2rpx solid #77847f;
+  border-radius: 14rpx;
+  background: #ffffff;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+}
+
+.row-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20rpx;
+}
+
+.tag {
+  display: inline-block;
+  padding: 4rpx 14rpx;
+  border: 2rpx solid currentColor;
+  border-radius: 999rpx;
+  font-size: 26rpx;
+  font-weight: 650;
+}
+
+.link-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20rpx;
+}
+
+.link-card {
+  padding: 28rpx 20rpx;
+  border: 2rpx solid #c9d1cd;
+  border-radius: 18rpx;
+  background: #ffffff;
+  font-weight: 700;
+  text-align: center;
+}

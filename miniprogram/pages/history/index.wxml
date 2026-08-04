@@ -1,0 +1,6 @@
+<view class="page">
+  <view class="title">历史记录</view>
+  <view class="subtitle">已服用、已跳过和遵医嘱暂停都会如实保留。修改未来计划不会覆盖这里。</view>
+  <view wx:if="{{!history.length}}" class="card muted">还没有已关闭的任务记录。</view>
+  <dose-card wx:for="{{history}}" wx:key="id" item="{{item}}" showActions="{{false}}" />
+</view>

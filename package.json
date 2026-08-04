@@ -1,0 +1,31 @@
+{
+  "name": "dose-done-miniprogram",
+  "version": "0.1.0",
+  "private": true,
+  "description": "微信用药确认提醒小程序（阶段 0-1）",
+  "packageManager": "pnpm@10.14.0",
+  "scripts": {
+    "build": "pnpm build:schedule && tsc -p tsconfig.build.json",
+    "build:schedule": "esbuild packages/schedule-engine/src/index.ts --bundle --format=cjs --platform=neutral --target=es2018 --outfile=miniprogram/vendor/schedule-engine.js",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "check": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm test && pnpm build"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.32.0",
+    "@types/node": "^24.1.0",
+    "@types/wechat-miniprogram": "^3.4.8",
+    "esbuild": "^0.25.8",
+    "eslint": "^9.32.0",
+    "eslint-config-prettier": "^10.1.8",
+    "globals": "^16.3.0",
+    "prettier": "^3.6.2",
+    "typescript": "^5.9.2",
+    "typescript-eslint": "^8.38.0",
+    "vitest": "^3.2.4"
+  }
+}

@@ -1,0 +1,5 @@
+node_modules
+miniprogram/vendor
+coverage
+pnpm-lock.yaml
+plan.md

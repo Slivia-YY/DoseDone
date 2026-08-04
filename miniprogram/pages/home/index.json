@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "药打卡",
+  "usingComponents": {
+    "dose-card": "/components/dose-card/index"
+  }
+}
